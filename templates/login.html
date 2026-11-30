@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | Visitor Gallery</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 10%, #dff1ff, transparent 35%),
+                radial-gradient(circle at 90% 90%, #e5f4ff, transparent 35%),
+                #f3f9ff;
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            padding: 25px;
+        }
+
+        .auth-card {
+            max-width: 460px;
+            padding: 43px;
+            border: 1px solid #e0edf7;
+            border-radius: 25px;
+            box-shadow: 0 20px 65px rgba(35, 119, 183, .10);
+            animation: appear .6s ease;
+        }
+
+        .auth-brand {
+            font-size: 32px;
+            color: #183b59;
+            margin-bottom: 42px;
+        }
+
+        .auth-brand span {
+            color: #2389e8;
+        }
+
+        .eyebrow {
+            color: #2389e8;
+        }
+
+        .auth-card h1 {
+            color: #183b59;
+            font-size: 29px;
+        }
+
+        .auth-subtitle {
+            color: #8197aa;
+            margin-bottom: 30px;
+        }
+
+        .auth-card input {
+            background: #f7fbff;
+            border-radius: 12px;
+            padding: 15px;
+            border-color: #e0edf7;
+        }
+
+        .auth-card input:focus {
+            border-color: #2389e8;
+            box-shadow: 0 0 0 4px rgba(35, 137, 232, .10);
+        }
+
+        .auth-button {
+            background: linear-gradient(135deg, #39a4f5, #147bd5);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(35, 137, 232, .20);
+        }
+
+        .auth-button:hover {
+            background: linear-gradient(135deg, #238fe5, #086ac1);
+        }
+
+        .auth-footer {
+            color: #8197aa;
+        }
+
+        .auth-footer a {
+            color: #147bd5;
+        }
+
+        .message {
+            background: #fff1ef;
+            border: 1px solid #ffded8;
+            color: #bd493d;
+        }
+
+        .bottom-note {
+            text-align: center;
+            color: #9aafc1;
+            font-size: 11px;
+            margin-top: 25px;
+            letter-spacing: .5px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 520px) {
+            .auth-card {
+                padding: 30px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <div class="auth-brand">VG<span>.</span></div>
+
+            <p class="eyebrow">WELCOME BACK</p>
+
+            <h1>Sign in to your account</h1>
+
+            <p class="auth-subtitle">
+                Your memories are just one step away.
+                Sign in to access your personal photo gallery.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="message">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <label for="email">Email address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="auth-button">
+                    Sign In →
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Create account</a>
+            </p>
+
+            <div class="bottom-note">
+                YOUR MEMORIES. YOUR PERSONAL SPACE.
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

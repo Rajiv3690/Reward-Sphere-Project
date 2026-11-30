@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Visitor Gallery</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 16px;
+            background:
+                radial-gradient(circle at 15% 15%, #dcefff 0, transparent 35%),
+                radial-gradient(circle at 85% 85%, #d9efff 0, transparent 35%),
+                #f3f9ff;
+        }
+
+        .admin-login {
+            width: 100%;
+            max-width: 420px;
+            padding: 42px;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(32, 112, 180, 0.12);
+            animation: appear 0.5s ease;
+        }
+
+        .admin-brand {
+            font-size: 34px;
+            font-weight: 800;
+            color: #18324b;
+            letter-spacing: -2px;
+            margin-bottom: 28px;
+        }
+
+        .admin-brand span {
+            color: #2389e8;
+        }
+
+        .admin-label {
+            display: inline-block;
+            padding: 7px 12px;
+            margin-bottom: 15px;
+            border-radius: 20px;
+            background: #e9f5ff;
+            color: #2389e8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .admin-login h1 {
+            margin: 0 0 9px;
+            color: #18324b;
+            font-size: 29px;
+        }
+
+        .admin-login p {
+            color: #7890a5;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .admin-login form {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .admin-login label {
+            color: #294760;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .admin-login input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 14px 15px;
+            margin: 0;
+            border: 1px solid #e0edf7;
+            border-radius: 12px;
+            background: #f8fbff;
+            color: #18324b;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .admin-login input::placeholder {
+            color: #9aafc0;
+        }
+
+        .admin-login input:focus {
+            border-color: #2389e8;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(35, 137, 232, 0.10);
+        }
+
+        .admin-login button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 13px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2389e8, #0872d1);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(35, 137, 232, 0.22);
+            transition: 0.2s ease;
+        }
+
+        .admin-login button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(35, 137, 232, 0.3);
+        }
+
+        .message {
+            padding: 11px 13px;
+            margin: 0 0 12px !important;
+            border-radius: 10px;
+            background: #fff2f0;
+            color: #c94c42 !important;
+            font-size: 13px !important;
+        }
+
+        .admin-footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #7890a5;
+            font-size: 12px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .admin-login {
+                padding: 30px 23px;
+            }
+
+            .admin-login h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="admin-login">
+
+        <div class="admin-brand">VG<span>.</span></div>
+
+        <span class="admin-label">ADMINISTRATOR ACCESS</span>
+
+        <h1>Admin Login</h1>
+
+        <p>Sign in to manage visitors, photos and the slideshow.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Admin email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Admin password"
+                required
+            >
+
+            <button type="submit">Access Dashboard →</button>
+
+        </form>
+
+        <div class="admin-footer">
+            Visitor Gallery · Secure Admin Panel
+        </div>
+
+    </main>
+
+</body>
+</html>

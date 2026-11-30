@@ -1,0 +1,274 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   PREMIUM LIGHT BLUE THEME
+================================ */
+
+:root {
+    --primary: #2389e8;
+    --primary-dark: #0872d1;
+    --primary-light: #e9f5ff;
+    --secondary: #63b5f6;
+    --background: #f3f9ff;
+    --surface: #ffffff;
+    --text: #18324b;
+    --muted: #7890a5;
+    --border: #e0edf7;
+    --danger: #e05252;
+    --shadow: 0 15px 45px rgba(32, 112, 180, 0.09);
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 5% 5%, #e1f2ff 0, transparent 35%),
+        radial-gradient(circle at 95% 95%, #eaf6ff 0, transparent 35%),
+        var(--background);
+}
+
+/* ==============================
+   AUTHENTICATION PAGES
+================================ */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 18px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 42px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.5s ease;
+}
+
+.auth-brand {
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 38px;
+    color: #163b5b;
+}
+
+.auth-brand span {
+    color: var(--primary);
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.auth-card h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    line-height: 1.3;
+    letter-spacing: -1px;
+    margin-bottom: 9px;
+    color: #173b5b;
+}
+
+.auth-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-card label {
+    color: #36546e;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 7px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f8fbff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.auth-card input:focus {
+    border-color: var(--primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(35, 137, 232, 0.11);
+}
+
+.auth-card input[type="file"] {
+    padding: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.auth-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #39a4f5, #147bd5);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(35, 137, 232, 0.2);
+    transition: 0.25s ease;
+}
+
+.auth-button:hover {
+    background: linear-gradient(135deg, #238fe5, #086ac1);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(35, 137, 232, 0.28);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.auth-footer a {
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   ALERT MESSAGES
+================================ */
+
+.message {
+    padding: 13px 15px;
+    margin-bottom: 15px;
+    border-radius: 11px;
+    background: #fff0f0;
+    border: 1px solid #ffdada;
+    color: var(--danger);
+    font-size: 13px;
+}
+
+/* ==============================
+   GENERAL BUTTONS
+================================ */
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    transition: 0.25s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(35, 137, 232, 0.3);
+    outline-offset: 3px;
+}
+
+/* ==============================
+   SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #edf6ff;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #a8d4f5;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #69b5ee;
+}
+
+/* ==============================
+   ANIMATIONS
+================================ */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 520px) {
+    .auth-card {
+        padding: 28px 22px;
+        border-radius: 19px;
+    }
+
+    .auth-card h1 {
+        font-size: 25px;
+    }
+
+    .auth-brand {
+        font-size: 25px;
+        margin-bottom: 28px;
+    }
+}

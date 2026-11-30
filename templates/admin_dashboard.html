@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Visitor Gallery</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', Arial, sans-serif;
+            color: #18324b;
+            background:
+                radial-gradient(circle at top left, #dcefff, transparent 35%),
+                radial-gradient(circle at bottom right, #e1f2ff, transparent 35%),
+                #f3f9ff;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 19px 5%;
+            background: rgba(255,255,255,.85);
+            border-bottom: 1px solid #e0edf7;
+            backdrop-filter: blur(18px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            color: #18324b;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #2389e8;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-tag {
+            padding: 8px 13px;
+            border-radius: 20px;
+            background: #e9f5ff;
+            color: #2389e8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logout {
+            padding: 11px 19px;
+            border-radius: 10px;
+            color: #d84d59;
+            background: #fff1f1;
+            border: 1px solid #ffdddd;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .logout:hover {
+            background: #ffe1e1;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 42px auto;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #2389e8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .welcome h1 {
+            margin: 0 0 9px;
+            font-size: 34px;
+            font-weight: 800;
+            color: #18324b;
+            letter-spacing: -1px;
+        }
+
+        .welcome p {
+            margin: 0;
+            color: #7890a5;
+            font-size: 14px;
+        }
+
+        /* FLASH MESSAGE */
+        .flash {
+            padding: 13px 17px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            background: #e9f9ef;
+            border: 1px solid #c8efd5;
+            color: #25834b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* STATISTICS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            position: relative;
+            padding: 28px;
+            border-radius: 20px;
+            border: 1px solid #e0edf7;
+            background: rgba(255,255,255,.88);
+            box-shadow: 0 12px 35px rgba(32,112,180,.07);
+            overflow: hidden;
+            transition: .25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 17px 40px rgba(32,112,180,.12);
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+            border-radius: 13px;
+            background: #e9f5ff;
+            color: #2389e8;
+            font-size: 21px;
+        }
+
+        .stat-card p {
+            color: #7890a5;
+            margin: 0 0 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .stat-card h2 {
+            margin: 0;
+            color: #18324b;
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 28px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            border: 1px solid #e0edf7;
+            background: rgba(255,255,255,.9);
+            box-shadow: 0 12px 35px rgba(32,112,180,.06);
+            overflow-x: auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .section h2 {
+            margin: 0;
+            color: #18324b;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .section-count {
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #e9f5ff;
+            color: #2389e8;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 16px 14px;
+            border-bottom: 1px solid #edf3f8;
+        }
+
+        th {
+            color: #7890a5;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        td {
+            color: #405b72;
+            font-size: 13px;
+        }
+
+        tbody tr {
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: #f6faff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .visitor-id {
+            color: #2389e8;
+            font-weight: 800;
+        }
+
+        .photo-count {
+            display: inline-block;
+            min-width: 30px;
+            padding: 6px 10px;
+            text-align: center;
+            border-radius: 20px;
+            background: #e9f5ff;
+            color: #2389e8;
+            font-weight: 800;
+        }
+
+        /* PHOTO GRID */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-card {
+            padding: 12px;
+            border-radius: 16px;
+            background: #f8fbff;
+            border: 1px solid #e4eef7;
+            transition: .25s;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(32,112,180,.10);
+            border-color: #c5e2fa;
+        }
+
+        .photo-card img {
+            display: block;
+            width: 100%;
+            height: 155px;
+            object-fit: cover;
+            border-radius: 11px;
+            background: #e9f5ff;
+        }
+
+        .photo-card p {
+            color: #7890a5;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+            margin: 10px 2px;
+        }
+
+        .photo-card p strong {
+            color: #18324b;
+            font-size: 14px;
+        }
+
+        /* DELETE BUTTON */
+        .delete-btn {
+            width: 100%;
+            padding: 11px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 10px;
+            background: #fff0f0;
+            color: #d84d59;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .delete-btn:hover {
+            background: #d84d59;
+            color: white;
+        }
+
+        /* EMPTY STATE */
+        .empty {
+            color: #7890a5;
+            padding: 20px 0;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 650px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 28px auto;
+            }
+
+            .section {
+                padding: 19px;
+            }
+
+            .navbar {
+                padding: 17px 4%;
+            }
+
+            .admin-tag {
+                display: none;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+                gap: 13px;
+            }
+
+            .stat-card {
+                padding: 23px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .brand {
+                font-size: 19px;
+            }
+
+            .logout {
+                padding: 9px 13px;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="brand">
+            Visitor<span>Gallery.</span>
+        </div>
+
+        <div class="navbar-right">
+            <span class="admin-tag">ADMIN PANEL</span>
+
+            <a href="{{ url_for('admin_logout') }}" class="logout">
+                Logout ↗
+            </a>
+        </div>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <div class="welcome">
+            <div class="eyebrow">CONTROL CENTER</div>
+
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Manage registered visitors, uploaded photos and your slideshow.
+            </p>
+        </div>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="flash">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- STATISTICS -->
+        <div class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+
+                <p>Total Registered Visitors</p>
+
+                <h2>{{ total_visitors }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🖼️</div>
+
+                <p>Total Uploaded Photos</p>
+
+                <h2>{{ total_photos }}</h2>
+            </div>
+
+        </div>
+
+        <!-- REGISTERED VISITORS -->
+        <section class="section">
+
+            <div class="section-header">
+                <h2>Registered Visitors</h2>
+
+                <span class="section-count">
+                    {{ total_visitors }} Visitors
+                </span>
+            </div>
+
+            {% if visitors %}
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Visitor Name</th>
+                            <th>Email Address</th>
+                            <th>Photos</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for visitor in visitors %}
+
+                            <tr>
+                                <td class="visitor-id">
+                                    #{{ visitor.id }}
+                                </td>
+
+                                <td>
+                                    <strong>{{ visitor.name }}</strong>
+                                </td>
+
+                                <td>
+                                    {{ visitor.email }}
+                                </td>
+
+                                <td>
+                                    <span class="photo-count">
+                                        {{ visitor.photo_count }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+                <p class="empty">
+                    No visitors registered yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        <!-- ALL UPLOADED PHOTOS -->
+        <section class="section">
+
+            <div class="section-header">
+                <h2>All Uploaded Photos</h2>
+
+                <span class="section-count">
+                    {{ total_photos }} Photos
+                </span>
+            </div>
+
+            {% if photos %}
+
+                <div class="photo-grid">
+
+                    {% for photo in photos %}
+
+                        <div class="photo-card">
+
+                            <img
+                                src="{{ url_for('static', filename='uploads/' + photo.filename) }}"
+                                alt="Photo uploaded by {{ photo.visitor_name }}"
+                                loading="lazy"
+                            >
+
+                            <p>
+                                <strong>{{ photo.visitor_name }}</strong>
+                            </p>
+
+                            <p>
+                                {{ photo.email or 'Legacy photo' }}
+                            </p>
+
+                            <form
+                                action="{{ url_for('admin_delete_photo', photo_id=photo.id) }}"
+                                method="POST"
+                                onsubmit="return confirm('Are you sure you want to permanently delete this photo?');"
+                            >
+
+                                <button type="submit" class="delete-btn">
+                                    Delete Photo
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    No photos uploaded yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>

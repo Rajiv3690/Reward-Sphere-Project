@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Memories | Visitor Gallery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --blue: #2389e8;
+            --blue-dark: #1475cc;
+            --blue-light: #eaf5ff;
+            --text: #183b59;
+            --muted: #8197aa;
+            --border: #e0edf7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f3f9ff;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+
+        header {
+            height: 76px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,.95);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text);
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        .back {
+            color: var(--blue-dark);
+            background: var(--blue-light);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 11px 19px;
+            border: 1px solid #d7eafa;
+            border-radius: 11px;
+            transition: .25s ease;
+        }
+
+        .back:hover {
+            background: #dcefff;
+            transform: translateY(-2px);
+        }
+
+        /* HEADING */
+
+        .heading {
+            text-align: center;
+            padding: 38px 15px 27px;
+        }
+
+        .heading p {
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .heading h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(27px, 4vw, 40px);
+            letter-spacing: -1.5px;
+            color: var(--text);
+        }
+
+        .heading .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            width: min(1050px, 90%);
+            height: min(62vh, 570px);
+            min-height: 350px;
+            margin: 0 auto;
+            position: relative;
+            background: #e9f4fd;
+            border: 1px solid #dcebf7;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 18px 55px rgba(34, 119, 183, .10);
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .8s ease, visibility .8s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+            object-fit: contain;
+            background: #e9f4fd;
+        }
+
+        /* IMAGE CAPTION */
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 45px 25px 25px;
+            text-align: center;
+            background: linear-gradient(
+                transparent,
+                rgba(15, 49, 78, .76)
+            );
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .photo-caption p {
+            color: #c5e6ff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 7px;
+        }
+
+        .photo-caption h2 {
+            font-family: 'Manrope', sans-serif;
+            color: white;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        /* COUNTER */
+
+        .counter {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 4;
+            background: rgba(255,255,255,.94);
+            color: var(--blue-dark);
+            border: 1px solid #dcebf7;
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,0,0,.05);
+        }
+
+        /* DELETE BUTTON */
+
+        .delete-form {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            z-index: 5;
+        }
+
+        .delete-btn {
+            background: rgba(255,255,255,.95);
+            color: #df5151;
+            border: 1px solid #f5d6d6;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .delete-btn:hover {
+            background: #fff0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(220,38,38,.12);
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100%;
+            padding: 25px;
+            color: var(--muted);
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+            display: grid;
+            place-items: center;
+            border-radius: 22px;
+            background: #dff0ff;
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        .empty h2 {
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
+            margin-bottom: 9px;
+        }
+
+        .empty p {
+            font-size: 14px;
+        }
+
+        .empty a {
+            margin-top: 20px;
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #91a8bb;
+            font-size: 11px;
+            letter-spacing: 2px;
+            padding: 25px 10px;
+            margin-top: auto;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                height: 66px;
+                padding: 0 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .gallery {
+                height: 55vh;
+                min-height: 300px;
+                width: 92%;
+                border-radius: 16px;
+            }
+
+            .heading {
+                padding: 30px 15px 22px;
+            }
+
+            .heading h1 {
+                font-size: 27px;
+            }
+
+            .photo-caption h2 {
+                font-size: 20px;
+            }
+
+            .delete-btn {
+                padding: 8px 12px;
+                font-size: 11px;
+            }
+
+            .delete-form {
+                top: 12px;
+                left: 12px;
+            }
+
+            .counter {
+                top: 12px;
+                right: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VG<span>.</span> VISITOR GALLERY</div>
+    <a class="back" href="/">← Back to Home</a>
+</header>
+
+<div class="heading">
+    <p>YOUR PERSONAL COLLECTION</p>
+    <h1>Every Picture Tells a Story</h1>
+    <div class="subtitle">
+        Relive your favourite moments, one picture at a time.
+    </div>
+</div>
+
+<section class="gallery">
+
+    {% if photos %}
+
+        {% for photo in photos %}
+
+        <div class="slide">
+
+            <img
+                src="{{ url_for('static', filename='uploads/' + photo['filename']) }}"
+                alt="Photo uploaded by {{ photo['visitor_name'] }}"
+            >
+
+            <form
+                class="delete-form"
+                action="{{ url_for('delete_photo', photo_id=photo['id']) }}"
+                method="POST"
+                onsubmit="return confirm('Are you sure you want to permanently delete this photo?');"
+            >
+                <button type="submit" class="delete-btn">
+                    🗑 Delete Photo
+                </button>
+            </form>
+
+            <div class="photo-caption">
+                <p>SHARED BY</p>
+                <h2>{{ photo['visitor_name'] }}</h2>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="counter" id="counter"></div>
+
+    {% else %}
+
+        <div class="empty">
+            <div class="empty-icon">🖼️</div>
+            <h2>No Photos Yet</h2>
+            <p>Your gallery is waiting for its first memory.</p>
+
+            <a href="/">Upload Your First Photo →</a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+<footer>
+    MADE FOR MEMORIES · VISITOR GALLERY
+</footer>
+
+<script>
+    const slides = document.querySelectorAll(".slide");
+    const counter = document.getElementById("counter");
+
+    let current = 0;
+
+    function showSlide(index) {
+        if (slides.length === 0) return;
+
+        slides.forEach(slide => {
+            slide.classList.remove("active");
+        });
+
+        current = (index + slides.length) % slides.length;
+
+        slides[current].classList.add("active");
+
+        if (counter) {
+            counter.textContent =
+                (current + 1) + " / " + slides.length;
+        }
+    }
+
+    if (slides.length > 0) {
+        showSlide(0);
+
+        if (slides.length > 1) {
+            setInterval(() => {
+                showSlide(current + 1);
+            }, 5000);
+        }
+    }
+</script>
+
+</body>
+</html>

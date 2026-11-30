@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Visitor Gallery</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 16px;
+            background:
+                radial-gradient(circle at 15% 15%, #dcefff 0, transparent 35%),
+                radial-gradient(circle at 85% 85%, #d9efff 0, transparent 35%),
+                #f3f9ff;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .auth-card {
+            width: 100%;
+            padding: 42px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(32, 112, 180, 0.12);
+            animation: appear 0.5s ease;
+        }
+
+        .auth-brand {
+            font-size: 34px;
+            font-weight: 800;
+            color: #18324b;
+            letter-spacing: -2px;
+            margin-bottom: 28px;
+        }
+
+        .auth-brand span {
+            color: #2389e8;
+        }
+
+        .eyebrow {
+            color: #2389e8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .auth-card h1 {
+            color: #18324b;
+            font-size: 29px;
+            margin-bottom: 9px;
+        }
+
+        .auth-subtitle {
+            color: #7890a5;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .auth-card form {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .auth-card label {
+            color: #294760;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .auth-card input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #e0edf7;
+            border-radius: 12px;
+            outline: none;
+            background: #f8fbff;
+            color: #18324b;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .auth-card input:focus {
+            border-color: #2389e8;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(35, 137, 232, 0.10);
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 13px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2389e8, #0872d1);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(35, 137, 232, 0.22);
+            transition: 0.2s ease;
+        }
+
+        .auth-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(35, 137, 232, 0.3);
+        }
+
+        .auth-footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #7890a5;
+            font-size: 13px;
+        }
+
+        .auth-footer a {
+            color: #2389e8;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            padding: 11px 13px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            background: #fff2f0;
+            color: #c94c42;
+            font-size: 13px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 30px 23px;
+            }
+
+            .auth-card h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <div class="auth-brand">VG<span>.</span></div>
+
+            <p class="eyebrow">WELCOME TO VISITOR GALLERY</p>
+
+            <h1>Create your account</h1>
+
+            <p class="auth-subtitle">
+                Register to create your personal photo slideshow.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="message">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <label for="visitor_name">Full name</label>
+                <input
+                    type="text"
+                    id="visitor_name"
+                    name="visitor_name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="email">Email address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" class="auth-button">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Sign in</a>
+            </p>
+
+        </section>
+    </main>
+
+</body>
+</html>
